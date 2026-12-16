@@ -1,0 +1,196 @@
+---
+// src/components/About.astro
+const lorem =
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+
+// Ganti judul dan deskripsi di sini
+const items = Array.from({ length: 4 }, () => ({ title: "Head", text: lorem }));
+
+const h =
+    "bg-[repeating-linear-gradient(to_right,currentColor_0_4px,transparent_4px_8px)] h-px";
+const v =
+    "bg-[repeating-linear-gradient(to_bottom,currentColor_0_4px,transparent_4px_8px)] w-px";
+
+// from = keadaan tersembunyi, menentukan arah gambar (selalu dari luar ke dalam)
+const L = "inset(0% 100% 0% 0%)"; // mulai dari kiri
+const R = "inset(0% 0% 0% 100%)"; // mulai dari kanan
+const T = "inset(0% 0% 100% 0%)"; // mulai dari atas
+const B = "inset(100% 0% 0% 0%)"; // mulai dari bawah
+
+const lines = [
+    // bingkai luar, ekornya memanjang keluar kotak
+    { from: L, pos: `${h} top-0 -left-16 lg:-left-36 right-0` },
+    { from: T, pos: `${v} right-0 bottom-0 h-[calc(50vh+50%)]` },
+    { from: R, pos: `${h} bottom-0 left-0 w-[calc(100%+1.5rem)]` },
+    { from: B, pos: `${v} left-0 top-0 h-[calc(50vh+50%)]` },
+    // garis tengah, bertemu di pusat
+    { from: L, pos: `${h} top-1/2 left-0 w-1/2` },
+    { from: R, pos: `${h} top-1/2 right-0 w-1/2` },
+    { from: T, pos: `${v} left-1/2 top-0 h-1/2` },
+    { from: B, pos: `${v} left-1/2 bottom-0 h-1/2` },
+];
+---
+
+<script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const container = document.querySelector(".about-container");
+    const track = document.querySelector(".about-track");
+
+    if (container && track) {
+        // 1. Horizontal scroll utama
+        const horizontal = gsap.to(track, {
+            xPercent: -50,
+            ease: "none",
+            scrollTrigger: {
+                trigger: container,
+                pin: true,
+                scrub: 1,
+                end: () => "+=" + track.offsetWidth,
+            },
+        });
+
+        // 2. Panel putih: garis terbentuk dulu, baru teksnya
+        const about = gsap.timeline({
+            scrollTrigger: {
+                trigger: ".about-panel",
+                containerAnimation: horizontal, // mengikuti scroll horizontal
+                start: "left 35%",
+                once: true,
+            },
+        });
+
+        const gridLines = gsap.utils.toArray<HTMLElement>(".grid-line");
+        gridLines.forEach((line, i) => {
+            about.fromTo(
+                line,
+                { clipPath: line.dataset.from },
+                {
+                    clipPath: "inset(0% 0% 0% 0%)",
+                    duration: 1.2,
+                    ease: "power3.inOut",
+                },
+                i < 4 ? i * 0.12 : 0.7, // bingkai berurutan, lalu garis tengah
+            );
+        });
+
+        about.fromTo(
+            ".grid-cell > *",
+            { autoAlpha: 0, y: 16 },
+            {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.6,
+                stagger: 0.08,
+                ease: "power2.out",
+            },
+            ">-0.1",
+        );
+
+        // 3. Bingkai putus-putus di sekitar "WHO I AM" (serentak, sekali jalan)
+        const intro = gsap.timeline({
+            defaults: { duration: 1.6, ease: "expo.inOut" },
+            scrollTrigger: {
+                trigger: container,
+                start: "top 60%",
+                once: true,
+            },
+        });
+
+        // clip-path dipakai (bukan scale) supaya ukuran putus-putusnya tidak melar
+        const full = "inset(0% 0% 0% 0%)";
+        const reveal = (target: string, from: string) =>
+            intro.fromTo(target, { clipPath: from }, { clipPath: full }, 0);
+
+        reveal(".line-top", "inset(0% 0% 0% 100%)"); // kanan -> kiri
+        reveal(".line-bottom", "inset(0% 100% 0% 0%)"); // kiri -> kanan
+        reveal(".line-left", "inset(0% 0% 100% 0%)"); // atas -> bawah
+        reveal(".line-right", "inset(100% 0% 0% 0%)"); // bawah -> atas
+    }
+</script>
+
+<section class="about-container relative w-full h-screen overflow-hidden bg-zinc-950">
+    <div class="about-track flex w-[200vw] h-full">
+        <!-- PANEL 1: overflow-hidden agar garis tidak bocor ke panel putih -->
+        <div class="panel relative w-screen h-full overflow-hidden flex items-center justify-center bg-zinc-950 text-white">
+            <h2 class="relative inline-block whitespace-nowrap px-[0.25em] py-[0.2em] text-[11vw] md:text-[10vw] font-bold tracking-tighter leading-none">
+                WHO <span class="text-lime-400 italic">I AM</span>
+                <!-- Atas: dari ujung kanan layar, berhenti di sudut kiri W -->
+                <span
+                    aria-hidden="true"
+                    class="line-top absolute pointer-events-none text-white/40 top-0 left-0 h-px w-[calc(50vw+50%)] bg-[repeating-linear-gradient(to_right,currentColor_0_6px,transparent_6px_12px)]"
+                ></span>
+                <!-- Bawah: dari ujung kiri layar, berhenti di sudut kanan M -->
+                <span
+                    aria-hidden="true"
+                    class="line-bottom absolute pointer-events-none text-white/40 bottom-0 right-0 h-px w-[calc(50vw+50%)] bg-[repeating-linear-gradient(to_right,currentColor_0_6px,transparent_6px_12px)]"
+                ></span>
+                <!-- Kiri: dari atas layar, berhenti di bawah samping W -->
+                <span
+                    aria-hidden="true"
+                    class="line-left absolute pointer-events-none text-white/40 left-0 bottom-0 w-px h-[calc(50vh+50%)] bg-[repeating-linear-gradient(to_bottom,currentColor_0_6px,transparent_6px_12px)]"
+                ></span>
+                <!-- Kanan: dari bawah layar, berhenti di atas samping M -->
+                <span
+                    aria-hidden="true"
+                    class="line-right absolute pointer-events-none text-white/40 right-0 top-0 w-px h-[calc(50vh+50%)] bg-[repeating-linear-gradient(to_bottom,currentColor_0_6px,transparent_6px_12px)]"
+                ></span>
+            </h2>
+        </div>
+
+        <!-- PANEL 2: konten About Me -->
+        <div class="about-panel panel relative w-screen h-full overflow-hidden flex items-center bg-white text-zinc-900 pl-6 pr-6 md:pl-16 lg:pl-24">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-lime-400/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+
+            <div class="w-full grid grid-cols-1 md:grid-cols-[2fr_3fr] gap-8 lg:gap-36 items-center">
+                <div class="space-y-6">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-zinc-900 text-white text-xs font-bold tracking-widest">
+                        01 — ABOUT ME
+                    </span>
+
+                    <h3 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1]">
+                        Crafting logic & <br />
+                        <span class="text-lime-600 italic">visual magic.</span>
+                    </h3>
+
+                    <p class="text-lg text-zinc-600 leading-relaxed">
+                        Hi there! I'm Velline, a developer who believes that
+                        code should be as beautiful as the interface it creates.
+                        I specialize in building fast, accessible, and highly
+                        interactive web applications.
+                    </p>
+
+                    <p class="text-lg text-zinc-600 leading-relaxed">
+                        When I'm not pushing pixels or debugging Rust, you can
+                        find me exploring new coffee shops or tweaking my
+                        mechanical keyboard.
+                    </p>
+                </div>
+
+                <div class="relative grid grid-cols-2">
+                    {lines.map((line) => (
+                        <span
+                            aria-hidden="true"
+                            data-from={line.from}
+                            class={`grid-line absolute pointer-events-none ${line.pos}`}
+                        />
+                    ))}
+
+                    {items.map((item) => (
+                        <div class="grid-cell p-3 lg:p-6">
+                            <h4 class="text-xl lg:text-4xl mb-2 lg:mb-4 text-zinc-600">
+                                {item.title}
+                            </h4>
+                            <p class="text-xs lg:text-base leading-snug text-zinc-500">
+                                {item.text}
+                            </p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

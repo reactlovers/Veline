@@ -1,0 +1,156 @@
+<section class="relative w-full h-screen overflow-hidden bg-zinc-950 text-white">
+    <!-- 1. VIDEO EXPANSION (Muncul dari tengah melebar) -->
+    <div class="absolute inset-0 z-10 flex items-center justify-center">
+        <div class="video-expand-wrapper w-full h-full flex items-center justify-center">
+            <!-- Ganti src dengan video loop kamu. Pastikan muted, loop, autoplay, playsinline -->
+            <video
+                autoplay
+                loop
+                muted
+                playsinline
+                class="w-full h-full object-cover"
+            >
+                <source src="/hero-background.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- 2. OVERLAY HALUS (Geser dari kiri ke kanan) -->
+    <div class="overlay-slide absolute inset-0 z-20 bg-gradient-to-r from-zinc-950/100 via-zinc-950/80 to-transparent pointer-events-none"></div>
+
+    <!-- 3. HERO CONTENT (Align Kiri, muncul setelah overlay) -->
+    <div class="content-fade-up absolute inset-0 z-30 flex items-center px-6 md:px-16 lg:px-24">
+        <div class="max-w-4xl">
+            <!-- Playful Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-teal-400/10 border border-teal-400/20 backdrop-blur-sm">
+                <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                <span class="text-sm font-medium text-teal-400 tracking-wide">
+                    Available for freelance
+                </span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] mb-6">
+                Crafting <span class="text-teal-400 italic">Digital</span>
+                <br />
+                Experiences.
+            </h1>
+
+            <!-- Description -->
+            <p class="text-lg md:text-xl text-zinc-400 max-w-2xl mb-10 leading-relaxed">
+                Hi, I'm Velline. A frontend developer & UI/UX enthusiast
+                building fast, accessible, and visually stunning web
+                applications.
+            </p>
+
+            <!-- CTAs -->
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a
+                    href="#contact"
+                    class="group relative px-8 py-4 bg-teal-400 text-zinc-950 font-semibold rounded-full overflow-hidden transition-transform hover:scale-105 active:scale-95"
+                >
+                    <span class="relative z-10 flex items-center gap-2">
+                        Let's Talk
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            class="transition-transform group-hover:translate-x-1"
+                        >
+                            <path d="M5 12h14" />
+                            <path d="m12 5 7 7-7 7" />
+                        </svg>
+                    </span>
+                </a>
+
+                <a
+                    href="#work"
+                    class="px-8 py-4 border border-zinc-700 text-white font-semibold rounded-full hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2"
+                >
+                    View Work
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="animate-bounce"
+                    >
+                        <path d="M12 5v14" />
+                        <path d="m19 12-7 7-7-7" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* =========================================
+       PURE CSS ANIMATIONS (GPU Accelerated)
+       ========================================= */
+
+    /* 1. Video Expand from Center */
+    .video-expand-wrapper {
+        /* Mulai dari lingkaran 0% di tengah */
+        clip-path: circle(0% at 50% 50%);
+        animation: expandVideo 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        animation-delay: 0.2s;
+    }
+
+    @keyframes expandVideo {
+        0% {
+            clip-path: circle(0% at 50% 50%);
+        }
+        100% {
+            /* Melebar melebihi layar agar tidak ada edge putih */
+            clip-path: circle(150% at 50% 50%);
+        }
+    }
+
+    /* 2. Overlay Slide from Left to Right */
+    .overlay-slide {
+        transform: translateX(-100%);
+        animation: slideOverlay 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        animation-delay: 1s; /* Muncul setelah video mulai melebar */
+    }
+
+    @keyframes slideOverlay {
+        0% {
+            transform: translateX(-100%);
+        }
+        100% {
+            transform: translateX(0%);
+        }
+    }
+
+    /* 3. Content Fade & Slide Up */
+    .content-fade-up {
+        opacity: 0;
+        transform: translateY(40px);
+        animation: fadeUpContent 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        animation-delay: 1.8s; /* Muncul paling terakhir */
+    }
+
+    @keyframes fadeUpContent {
+        0% {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
