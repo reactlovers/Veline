@@ -1,156 +1,183 @@
-<section class="relative w-full h-screen overflow-hidden bg-zinc-950 text-white">
-    <!-- 1. VIDEO EXPANSION (Muncul dari tengah melebar) -->
-    <div class="absolute inset-0 z-10 flex items-center justify-center">
-        <div class="video-expand-wrapper w-full h-full flex items-center justify-center">
-            <!-- Ganti src dengan video loop kamu. Pastikan muted, loop, autoplay, playsinline -->
-            <video
-                autoplay
-                loop
-                muted
-                playsinline
-                class="w-full h-full object-cover"
-            >
-                <source src="/hero-background.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
-            </video>
-        </div>
-    </div>
+---
+// src/components/Hero.astro
+const menu = ["Home", "About", "Skills", "Passions", "Contact"];
+// Simpan video di public/hero-background.mp4
+const videoSrc = "/hero-background.mp4";
+---
 
-    <!-- 2. OVERLAY HALUS (Geser dari kiri ke kanan) -->
-    <div class="overlay-slide absolute inset-0 z-20 bg-gradient-to-r from-zinc-950/100 via-zinc-950/80 to-transparent pointer-events-none"></div>
+<link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap"
+/>
 
-    <!-- 3. HERO CONTENT (Align Kiri, muncul setelah overlay) -->
-    <div class="content-fade-up absolute inset-0 z-30 flex items-center px-6 md:px-16 lg:px-24">
-        <div class="max-w-4xl">
-            <!-- Playful Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-teal-400/10 border border-teal-400/20 backdrop-blur-sm">
-                <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                <span class="text-sm font-medium text-teal-400 tracking-wide">
-                    Available for freelance
-                </span>
-            </div>
-
-            <!-- Title -->
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.1] mb-6">
-                Crafting <span class="text-teal-400 italic">Digital</span>
-                <br />
-                Experiences.
-            </h1>
-
-            <!-- Description -->
-            <p class="text-lg md:text-xl text-zinc-400 max-w-2xl mb-10 leading-relaxed">
-                Hi, I'm Velline. A frontend developer & UI/UX enthusiast
-                building fast, accessible, and visually stunning web
-                applications.
-            </p>
-
-            <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row gap-4">
-                <a
-                    href="#contact"
-                    class="group relative px-8 py-4 bg-teal-400 text-zinc-950 font-semibold rounded-full overflow-hidden transition-transform hover:scale-105 active:scale-95"
-                >
-                    <span class="relative z-10 flex items-center gap-2">
-                        Let's Talk
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="20"
-                            height="20"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            class="transition-transform group-hover:translate-x-1"
-                        >
-                            <path d="M5 12h14" />
-                            <path d="m12 5 7 7-7 7" />
-                        </svg>
-                    </span>
-                </a>
-
-                <a
-                    href="#work"
-                    class="px-8 py-4 border border-zinc-700 text-white font-semibold rounded-full hover:bg-zinc-800 transition-colors flex items-center justify-center gap-2"
-                >
-                    View Work
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                        class="animate-bounce"
+<section
+    id="home"
+    class="hero flex min-h-svh w-full flex-col-reverse gap-8 bg-white p-4 font-['Mono',sans-serif] md:flex-row md:gap-0 md:p-6"
+>
+    <!-- Kiri: menu, menempel di bawah -->
+    <nav class="flex flex-col justify-end md:w-[48%] md:p-8">
+        <ul class="w-full max-w-125 text-[clamp(1.125rem,2.1vw,1.75rem)]">
+            {menu.map((label, i) => (
+                <li class="hero-item invisible">
+                    <a
+                        href={`#${label.toLowerCase()}`}
+                        class:list={[
+                            "block border-b-4 pt-3 pb-1 transition-colors hover:border-neutral-950 hover:text-neutral-950 focus-visible:border-neutral-950 focus-visible:text-neutral-950",
+                            i === 0
+                                ? "border-neutral-950 text-neutral-950"
+                                : "border-neutral-500 text-neutral-500",
+                        ]}
+                        aria-current={i === 0 ? "page" : undefined}
                     >
-                        <path d="M12 5v14" />
-                        <path d="m19 12-7 7-7-7" />
-                    </svg>
-                </a>
-            </div>
+                        0{i + 1} {label}.
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </nav>
+
+    <!-- Kanan: video + overlay + teks -->
+    <div class="relative min-h-[70svh] flex-1 overflow-hidden bg-[#0e0e0e] p-6 text-white md:min-h-0 md:p-[4vw] rounded-2xl">
+        <video
+            class="hero-video rounded-2xl absolute inset-0 h-full w-full object-cover opacity-0"
+            src={videoSrc}
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+        ></video>
+
+        <!-- Lapisan piksel, hanya dipakai saat entrance -->
+        <canvas
+            class="hero-pixels rounded-2xl absolute inset-0 h-full w-full opacity-0"
+            aria-hidden="true"
+        ></canvas>
+
+        <!-- Overlay: hitam di kiri atas, transparan di kanan bawah -->
+        <div class="hero-overlay rounded-2xl invisible absolute inset-0 bg-[linear-gradient(135deg,rgba(0,0,0,0.95)_0%,rgba(0,0,0,0.7)_45%,transparent_100%)]"></div>
+
+        <div class="relative z-10 w-fit max-w-full">
+            <h1 class="hero-text invisible text-[clamp(2.5rem,5.5vw,6rem)] font-['Orbitron'] font-bold leading-none">
+                VELINE
+            </h1>
+            <div class="hero-line invisible mt-[clamp(1rem,3vw,3rem)] h-1 w-full bg-white"></div>
+            <p class="hero-text invisible mt-[clamp(1rem,3vw,3rem)] max-w-[16em] text-[clamp(1rem,1.8vw,1.75rem)] leading-normal">
+                Frontend Developer, Aesthetic art is a part of my life.
+            </p>
         </div>
     </div>
 </section>
 
-<style>
-    /* =========================================
-       PURE CSS ANIMATIONS (GPU Accelerated)
-       ========================================= */
+<script>
+    import { gsap } from "gsap";
 
-    /* 1. Video Expand from Center */
-    .video-expand-wrapper {
-        /* Mulai dari lingkaran 0% di tengah */
-        clip-path: circle(0% at 50% 50%);
-        animation: expandVideo 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards;
-        animation-delay: 0.2s;
-    }
+    const video = document.querySelector<HTMLVideoElement>(".hero-video");
+    const canvas = document.querySelector<HTMLCanvasElement>(".hero-pixels");
+    const ctx = canvas?.getContext("2d");
 
-    @keyframes expandVideo {
-        0% {
-            clip-path: circle(0% at 50% 50%);
-        }
-        100% {
-            /* Melebar melebihi layar agar tidak ada edge putih */
-            clip-path: circle(150% at 50% 50%);
-        }
-    }
+    if (video && canvas && ctx) {
+        const pixel = { size: 80 }; // ukuran kotak piksel awal
 
-    /* 2. Overlay Slide from Left to Right */
-    .overlay-slide {
-        transform: translateX(-100%);
-        animation: slideOverlay 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
-        animation-delay: 1s; /* Muncul setelah video mulai melebar */
-    }
+        const draw = () => {
+            if (!video.videoWidth) return;
+            const cw = canvas.clientWidth;
+            const ch = canvas.clientHeight;
+            if (canvas.width !== cw || canvas.height !== ch) {
+                canvas.width = cw;
+                canvas.height = ch;
+            }
 
-    @keyframes slideOverlay {
-        0% {
-            transform: translateX(-100%);
-        }
-        100% {
-            transform: translateX(0%);
-        }
-    }
+            // potong video seperti object-cover
+            const scale = Math.max(
+                cw / video.videoWidth,
+                ch / video.videoHeight,
+            );
+            const sw = cw / scale;
+            const sh = ch / scale;
+            const w = Math.max(1, Math.round(cw / pixel.size));
+            const h = Math.max(1, Math.round(ch / pixel.size));
 
-    /* 3. Content Fade & Slide Up */
-    .content-fade-up {
-        opacity: 0;
-        transform: translateY(40px);
-        animation: fadeUpContent 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        animation-delay: 1.8s; /* Muncul paling terakhir */
-    }
+            // gambar kecil dulu, lalu perbesar tanpa penghalusan
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(
+                video,
+                (video.videoWidth - sw) / 2,
+                (video.videoHeight - sh) / 2,
+                sw,
+                sh,
+                0,
+                0,
+                w,
+                h,
+            );
+            ctx.drawImage(canvas, 0, 0, w, h, 0, 0, cw, ch);
+        };
 
-    @keyframes fadeUpContent {
-        0% {
-            opacity: 0;
-            transform: translateY(40px);
-        }
-        100% {
-            opacity: 1;
-            transform: translateY(0);
+        const tl = gsap.timeline({
+            paused: true,
+            defaults: { ease: "power3.out" },
+        });
+
+        // angka terakhir = detik mulai, sehingga tiap tahap saling tumpang tindih
+        tl
+            // 1. piksel menjadi tajam
+            .to(canvas, { opacity: 1, duration: 0.2, ease: "none" }, 0)
+            .to(
+                pixel,
+                { size: 1, duration: 1, ease: "power2.out", onUpdate: draw },
+                0,
+            )
+            .set(video, { opacity: 1 }, 0.8)
+            .to(canvas, { autoAlpha: 0, duration: 0.25, ease: "none" }, 0.8)
+            // 2. overlay
+            .fromTo(
+                ".hero-overlay",
+                { autoAlpha: 1, clipPath: "polygon(0% 0%, 0% 0%, 0% 0%)" },
+                {
+                    clipPath: "polygon(0% 0%, 200% 0%, 0% 200%)",
+                    duration: 0.7,
+                    ease: "power2.inOut",
+                },
+                0.5,
+            )
+            // 3. teks dan garis
+            .fromTo(
+                ".hero-text",
+                { autoAlpha: 0, y: 20 },
+                { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1 },
+                0.85,
+            )
+            .fromTo(
+                ".hero-line",
+                { autoAlpha: 1, scaleX: 0 },
+                { scaleX: 1, transformOrigin: "left", duration: 0.6 },
+                0.9,
+            )
+            // 4. menu berurutan
+            .fromTo(
+                ".hero-item",
+                { autoAlpha: 0, x: -20 },
+                { autoAlpha: 1, x: 0, duration: 0.5, stagger: 0.07 },
+                1.05,
+            );
+
+        let started = false;
+        const start = () => {
+            if (started) return;
+            started = true;
+            if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+                tl.progress(1);
+            else tl.play();
+        };
+
+        // tunggu frame pertama; tetap jalan kalau video lambat atau gagal
+        if (video.readyState >= 2) start();
+        else {
+            video.addEventListener("loadeddata", start, { once: true });
+            video.addEventListener("error", start, { once: true });
+            setTimeout(start, 3000);
         }
     }
-</style>
+</script>

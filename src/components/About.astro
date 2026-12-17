@@ -4,7 +4,24 @@ const lorem =
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 
 // Ganti judul dan deskripsi di sini
-const items = Array.from({ length: 4 }, () => ({ title: "Head", text: lorem }));
+const items = [
+    {
+        title: "Hobby",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    },
+    {
+        title: "Favorite",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    },
+    {
+        title: "Experience",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    },
+    {
+        title: "Fun Fact",
+        text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    },
+];
 
 const h =
     "bg-[repeating-linear-gradient(to_right,currentColor_0_4px,transparent_4px_8px)] h-px";
@@ -116,8 +133,8 @@ const lines = [
     <div class="about-track flex w-[200vw] h-full">
         <!-- PANEL 1: overflow-hidden agar garis tidak bocor ke panel putih -->
         <div class="panel relative w-screen h-full overflow-hidden flex items-center justify-center bg-zinc-950 text-white">
-            <h2 class="relative inline-block whitespace-nowrap px-[0.25em] py-[0.2em] text-[11vw] md:text-[10vw] font-bold tracking-tighter leading-none">
-                WHO <span class="text-lime-400 italic">I AM</span>
+            <h2 class="relative inline-block whitespace-nowrap px-[0.25em] py-[0.2em] text-[8vw] md:text-[8vw] font-bold tracking-tighter leading-none">
+                Who <span class="text-lime-400">am i?</span>
                 <!-- Atas: dari ujung kanan layar, berhenti di sudut kiri W -->
                 <span
                     aria-hidden="true"
@@ -153,7 +170,7 @@ const lines = [
 
                     <h3 class="text-4xl md:text-6xl font-bold tracking-tight leading-[1.1]">
                         Crafting logic & <br />
-                        <span class="text-lime-600 italic">visual magic.</span>
+                        <span class="text-lime-600">visual magic.</span>
                     </h3>
 
                     <p class="text-lg text-zinc-600 leading-relaxed">
@@ -181,7 +198,7 @@ const lines = [
 
                     {items.map((item) => (
                         <div class="grid-cell p-3 lg:p-6">
-                            <h4 class="text-xl lg:text-4xl mb-2 lg:mb-4 text-zinc-600">
+                            <h4 class="text-xl lg:text-2xl mb-2 lg:mb-4 text-zinc-600">
                                 {item.title}
                             </h4>
                             <p class="text-xs lg:text-base leading-snug text-zinc-500">
